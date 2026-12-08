@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Gestión de Torneos (CRUD)</h1>
+
+                <div th:if="${mensaje}" 
+                     th:class="${#strings.contains(mensaje, 'Error') || #strings.contains(mensaje, '❌')} ? 'alerta-global alerta-error' : 'alerta-global alerta-exito'" 
+                     th:text="${mensaje}">
+                </div>
+
+                <form th:action="@{/torneos}" th:object="${torneo}" method="POST" class="formulario-crud">
+                    <input type="hidden" th:field="*{idTorneo}">
+
+                    <div class="grupo-campo">
+                        <label for="nombre">Nombre del Torneo:</label>
+                        <input type="text" id="nombre" th:field="*{nombre}" required maxlength="100" placeholder="Ej: Campeonato Nacional"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="categoria">Categoría:</label>
+                        <input type="text" id="categoria" th:field="*{categoria}" required maxlength="25" placeholder="Ej: Fútbol"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="fechaInicio">Fecha de inicio:</label>
+                        <input type="date" id="fechaInicio" th:field="*{fechaInicio}" required> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="fechaFin">Fecha de fin:</label>
+                        <input type="date" id="fechaFin" th:field="*{fechaFin}" required> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="municipio">Municipio:</label>
+                        <select th:field="*{municipio.idMunicipio}" id="municipio" required>
+                            <option value="" disabled
+                                th:selected="${torneo.municipio == null or torneo.municipio.idMunicipio == null}">
+                                - Seleccione un municipio -
+                            </option>
+                            <option th:each="mun : ${listaMunicipios}" 
+                                th:value="${mun.idMunicipio}"
+                                th:selected="${torneo.municipio != null and torneo.municipio.idMunicipio == mun.idMunicipio}"
+                                th:text="${mun.nombre}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div th:replace="~{components/botones :: botones}"></div>
+                </form>
+            </article>
+        </div>
+    </section>
+    
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

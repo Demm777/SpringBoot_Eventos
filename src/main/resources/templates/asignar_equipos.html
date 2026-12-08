@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Asignar Equipos</h1>
+                <h3 th:text="${torneo != null ? 'Torneo: ' + torneo.nombre : 'Torneo'}">Torneo</h3>
+
+                <form th:if="${torneo != null}" th:action="@{/torneos/asignar-equipos/{id}(id=${torneo.idTorneo})}" method="post">
+                    <div th:if="${todosLosEquipos != null}">
+                        <table class="tabla-reporte" style="margin-top: 15px;">
+                            <thead>
+                                <tr class="cabecera-tabla">
+                                    <th>Inscribir</th>
+                                    <th>Nombre del Equipo</th>
+                                    <th>Disciplina</th>
+                                    <th>Localidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="equipos : ${todosLosEquipos}" class="fila-datos">
+                                    <td>
+                                        <input type="checkbox"
+                                               name="equiposIds"
+                                               th:value="${equipos.idEquipo}"
+                                               th:checked="${equiposInscritosIds != null and equiposInscritosIds.contains(equipos.idEquipo)}" />
+                                    </td>
+                                    <td th:text="${equipos.nombre}">Equipo</td>
+                                    <td th:text="${equipos.disciplina}">Disciplina</td>
+                                    <td th:text="${equipos.localidad}">Localidad</td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(todosLosEquipos)}">
+                                    <td colspan="4" style="text-align: center;">No hay equipos registrados.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div th:if="${todosLosEquipos == null}" style="margin-top: 15px;">
+                        <p>No se pudieron cargar los equipos disponibles.</p>
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button type="submit" class="btn-crud btn-crear">Guardar</button>
+                        <a th:href="@{/torneos}" class="btn-regresar">Cancelar</a>
+                    </div>
+                </form>
+
+                <div th:if="${torneo == null}" style="margin-top: 15px;">
+                    <p>No se encontró la información del torneo.</p>
+                    <a th:href="@{/torneos}" class="btn-regresar">Volver</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Gestión de Entrenadores (CRUD)</h1>
+
+                <div th:if="${mensaje}" 
+                     th:class="${#strings.contains(mensaje, 'Error') || #strings.contains(mensaje, '❌')} ? 'alerta-global alerta-error' : 'alerta-global alerta-exito'" 
+                     th:text="${mensaje}">
+                </div>
+
+                <form th:action="@{/entrenadores}" th:object="${entrenador}" method="POST" class="formulario-crud">
+                    <input type="hidden" th:field="*{idEntrenador}">
+
+                    <div class="grupo-campo">
+                        <label for="documento">Documento:</label>
+                        <input type="text" id="documento" th:field="*{documento}" required maxlength="20" placeholder="Ej: 123456789"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="nombres">Nombres:</label>
+                        <input type="text" id="nombres" th:field="*{nombres}" required maxlength="100" placeholder="Ej: John Doe"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="apellidos">Apellidos:</label>
+                        <input type="text" id="apellidos" th:field="*{apellidos}" required maxlength="100" placeholder="Ej: Smith"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="correo">Correo:</label>
+                        <input type="email" id="correo" th:field="*{correo}" required maxlength="100" placeholder="Ej: johndoe@sena.com"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="celular">Celular:</label>
+                        <input type="text" id="celular" th:field="*{celular}" required maxlength="15" placeholder="Ej: 123-456-7890"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="rh">Tipo de sangre:</label>
+                        <input type="text" id="rh" th:field="*{rh}" required maxlength="5" placeholder="Ej: A+"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="eps">EPS:</label>
+                        <input type="text" id="eps" th:field="*{eps}" required maxlength="100" placeholder="Ej: Sura"> 
+                    </div>
+
+                    <div th:replace="~{components/botones :: botones}"></div>
+                </form>
+            </article>
+        </div>
+    </section>
+    
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

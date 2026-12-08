@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1 th:text="${tituloReporte}">Resultado del Reporte</h1>
+
+                <!-- REPORTE DETALLADO: EQUIPOS POR TORNEO -->
+                <div th:if="${reporteTorneoDTO != null}">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <h3 th:text="${reporteTorneoDTO.nombreTorneo}">Nombre Torneo</h3>
+                        <p><strong>Categoría:</strong> <span th:text="${reporteTorneoDTO.categoriaTorneo}"></span></p>
+                        <p><strong>Municipio Sede:</strong> <span th:text="${reporteTorneoDTO.municipioTorneo}"></span></p>
+                        <p><strong>Equipos Inscritos:</strong>
+                            <span th:text="${reporteTorneoDTO.equiposInscritos != null ? #lists.size(reporteTorneoDTO.equiposInscritos) : 0}"></span>
+                        </p>
+                    </div>
+
+                    <table class="tabla-reporte" style="margin-bottom: 20px;">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Equipo</th>
+                                <th>Disciplina</th>
+                                <th>Localidad</th>
+                                <th>Entrenador Responsable</th>
+                                <th>Celular</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="equipos : ${reporteTorneoDTO.equiposInscritos}"
+                                th:if="${reporteTorneoDTO.equiposInscritos != null}"
+                                class="fila-datos">
+                                <td class="columna-destacada" th:text="${equipos.nombreEquipo}">Equipo</td>
+                                <td th:text="${equipos.disciplina}">Disciplina</td>
+                                <td th:text="${equipos.localidad}">Localidad</td>
+                                <td th:text="${equipos.nombreEntrenador}">Entrenador</td>
+                                <td th:text="${equipos.celularEntrenador}">Celular</td>
+                            </tr>
+                            <tr th:if="${reporteTorneoDTO.equiposInscritos == null or #lists.isEmpty(reporteTorneoDTO.equiposInscritos)}">
+                                <td colspan="5" style="text-align: center;">No hay equipos inscritos registrados para este torneo actualmente.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- LISTADO GENERAL / POR DISCIPLINA DE EQUIPOS -->
+                <div th:if="${listaEquipos != null}" class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Nombre</th>
+                                <th>Disciplina</th>
+                                <th>Localidad</th>
+                                <th>Entrenador</th>
+                                <th>Celular</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="equipos : ${listaEquipos}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${equipos.nombre}">Equipo</td>
+                                <td th:text="${equipos.disciplina}">Disciplina</td>
+                                <td th:text="${equipos.localidad}">Localidad</td>
+                                <td th:text="${equipos.entrenador != null ? equipos.entrenador.nombres + ' ' + equipos.entrenador.apellidos : 'Sin Entrenador'}">Entrenador</td>
+                                <td th:text="${equipos.entrenador != null ? equipos.entrenador.celular : 'N/A'}">Celular</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(listaEquipos)}">
+                                <td colspan="5" style="text-align: center;">No se encontraron equipos para esta consulta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- LISTADO GENERAL DE TORNEOS -->
+                <div th:if="${listaTorneos != null}" class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                <th>Municipio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${listaTorneos}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${t.nombre}">Torneo</td>
+                                <td th:text="${t.categoria}">Categoría</td>
+                                <td th:text="${t.fechaInicio != null ? #dates.format(t.fechaInicio, 'yyyy-MM-dd') : 'N/A'}">Inicio</td>
+                                <td th:text="${t.fechaFin != null ? #dates.format(t.fechaFin, 'yyyy-MM-dd') : 'N/A'}">Fin</td>
+                                <td th:text="${t.municipio != null ? t.municipio.nombre : 'N/A'}">Municipio</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(listaTorneos)}">
+                                <td colspan="5" style="text-align: center;">No se encontraron torneos registrados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <a th:href="@{/reportes}" class="btn-regresar">Volver a Consultas</a>
+                    <button onclick="window.print()" class="btn-crud btn-crear">Imprimir Reporte</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Gestión de Equipos (CRUD)</h1>
+
+                <div th:if="${mensaje}" 
+                     th:class="${#strings.contains(mensaje, 'Error') || #strings.contains(mensaje, '❌')} ? 'alerta-global alerta-error' : 'alerta-global alerta-exito'" 
+                     th:text="${mensaje}">
+                </div>
+
+                <form th:action="@{/equipos}" th:object="${equipo}" method="POST" class="formulario-crud">
+                    <input type="hidden" th:field="*{idEquipo}">
+
+                    <div class="grupo-campo">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" th:field="*{nombre}" required maxlength="100" placeholder="Ej: Los Mas Capitos"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="disciplina">Disciplina:</label>
+                        <input type="text" id="disciplina" th:field="*{disciplina}" required maxlength="100" placeholder="Ej: Fútbol"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="localidad">Localidad:</label>
+                        <input type="text" id="localidad" th:field="*{localidad}" required maxlength="100" placeholder="Ej: Bogotá"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="entrenador">Entrenador:</label>
+                        <select name="entrenador.idEntrenador" id="entrenador" required>
+                            <option value="" disabled
+                                th:selected="${equipo.entrenador == null or equipo.entrenador.idEntrenador == null}">
+                                - Seleccione un entrenador -
+                            </option>
+                            <option th:each="entrenador : ${listaEntrenadores}" 
+                                th:value="${entrenador.idEntrenador}"
+                                th:selected="${equipo.entrenador != null and equipo.entrenador.idEntrenador == entrenador.idEntrenador}"
+                                th:text="${entrenador.nombres + ' ' + entrenador.apellidos}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div th:replace="~{components/botones :: botones}"></div>
+                </form>
+            </article>
+        </div>
+    </section>
+    
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

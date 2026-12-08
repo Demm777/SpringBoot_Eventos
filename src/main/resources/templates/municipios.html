@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Gestión de Municipios (CRUD)</h1>
+
+                <div th:if="${mensaje}" 
+                     th:class="${#strings.contains(mensaje, 'Error') || #strings.contains(mensaje, '❌')} ? 'alerta-global alerta-error' : 'alerta-global alerta-exito'" 
+                     th:text="${mensaje}">
+                </div>
+
+                <form th:action="@{/municipios}" th:object="${municipio}" method="POST" class="formulario-crud">
+                    <input type="hidden" th:field="*{idMunicipio}">
+
+                    <div class="grupo-campo">
+                        <label for="nombre">Nombre del Municipio:</label>
+                        <input type="text" id="nombre" th:field="*{nombre}" required maxlength="100" placeholder="Ej: Medellín"> 
+                    </div>
+
+                    <div th:replace="~{components/botones :: botones}"></div>
+                </form>
+            </article>
+        </div>
+    </section>
+    
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

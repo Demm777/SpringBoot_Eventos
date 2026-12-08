@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{components/encabezado::encabezado}">
+</head>
+<body>
+    <header th:replace="~{components/menu::menu}">
+    </header>
+    <h1 style="
+        position: absolute;
+        z-index: 10; 
+        padding-top: 600px;
+        padding-left: 50px;
+        color: white; 
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        margin: 0;
+    ">
+        Bienvenido <span th:text="${usuarioLogin}">Invitado</span>
+    </h1>
+    <section style="width: 100%; overflow: hidden; margin: 0; padding: 0; position: relative;">
+            <button onclick="cambiarFondoSecreto()" 
+                    style="position: absolute; 
+                        top: 20px; right: 20px; 
+                        z-index: 10; 
+                        border: none; 
+                        color: rgb(91, 156, 255); 
+                        background-color: transparent;
+                        cursor: pointer;
+                        font-weight: bold;
+                        font-family:Arial, Helvetica, sans-serif ">
+                ?
+            </button>
+        <img id="wallpaper" src="/images/wallpaper.jpg" title="Wallpaper Abyss - Alpha Coders" style="width: 1550px; height: 598px; display: block;">
+    </section>
+    <footer th:replace="~{components/pie::pie}">
+    </footer>
+
+    <script>
+        function cambiarFondoSecreto() {
+            let codigo = prompt("¿?");
+            if (codigo !== null) {
+                let imagenFondo = document.getElementById("wallpaper");
+                if (codigo.trim().toLowerCase() === "peanutbutter") {
+                    imagenFondo.src = "/images/sterlin.jpg";
+                    imagenFondo.title = "STERLING THANK YOU PEANUT BUTTER DILL DOUGH";
+                } else if (codigo.trim().toLowerCase() === "sky" || codigo.trim() === "") {
+                    imagenFondo.src = "/images/wallpaper.jpg";
+                    imagenFondo.title = "Wallpaper Abyss - Alpha Coders";
+                } else if (codigo.trim().toLowerCase() === "andy" || codigo.trim() === "") {
+                    imagenFondo.src = "/images/andy.jfif";
+                    imagenFondo.title = "Quiubo Ñero"; 
+                } else {
+                    alert("wrong");
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

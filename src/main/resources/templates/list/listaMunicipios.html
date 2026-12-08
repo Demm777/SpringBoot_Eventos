@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Municipios (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>ID</th>
+                                <th>Nombre</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="mun : ${listaMunicipios}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${mun.idMunicipio}">1</td>
+                                <td th:text="${mun.nombre}">Nombre del Municipio</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/municipios}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

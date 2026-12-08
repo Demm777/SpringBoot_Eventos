@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Torneos (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Nombre</th>
+                                <th>Categoria</th>
+                                <th>Fecha de Inicio</th>
+                                <th>Fecha de Fin</th>
+                                <th>Municipio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="torneo : ${listaTorneos}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${torneo.nombre}">Nombre</td>
+                                <td th:text="${torneo.categoria}">Categoria</td>
+                                <td th:text="${torneo.fechaInicio}">Fecha de Inicio</td>
+                                <td th:text="${torneo.fechaFin}">Fecha de Fin</td>
+                                <td th:text="${torneo.municipio != null ? torneo.municipio.nombre : 'Sin municipio'}">Municipio</td>
+                                <td>
+                                    <a th:href="@{/torneos/asignar-equipos/{id}(id=${torneo.idTorneo})}" class="btn-crud btn-crear">Registrar Equipos</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/torneos}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

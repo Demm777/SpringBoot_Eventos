@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header>
+            <div class="contenedor">
+                <div id="marca">
+                    <h1 class="resaltado">Eventos</h1>   
+                </div>                
+            </div>
+        </header>
+    <section>
+        <div class="contenedor" style="max-width: 450px; margin: 40px auto;">
+            <article>
+                <h1 style="text-align: center">Iniciar Sesión</h1>
+
+                <!-- Alertas de error o cierre de sesión -->
+                <div th:if="${param.error}" class="alerta error" style="margin-bottom: 15px;">
+                    ❌ Usuario o contraseña incorrectos.
+                </div>
+                <div th:if="${param.logout}" class="alerta exito" style="margin-bottom: 15px;">
+                    ✅ Ha cerrado sesión correctamente.
+                </div>
+
+                <form th:action="@{/login}" method="post" class="formulario-crud">
+                    <div class="grupo-campo">
+                        <label for="login">Usuario:</label>
+                        <input type="text" id="login" name="login" required autofocus placeholder="Ingrese su usuario" />
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="pass">Contraseña:</label>
+                        <input type="password" id="pass" name="pass" required placeholder="Ingrese su contraseña" />
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <button type="submit" class="btn-crud btn-crear" style="width: 100%;">Ingresar al Sistema</button>
+                    </div>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

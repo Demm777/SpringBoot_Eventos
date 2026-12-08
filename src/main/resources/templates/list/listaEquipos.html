@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Equipos (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Nombre</th>
+                                <th>Disciplina</th>
+                                <th>Localidad</th>
+                                <th>Entrenador</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="equipo : ${listaEquipos}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${equipo.nombre}">Nombre</td>
+                                <td th:text="${equipo.disciplina}">Disciplina</td>
+                                <td th:text="${equipo.localidad}">Localidad</td>
+                                <td th:text="${equipo.entrenador != null ? equipo.entrenador.nombres+' '+equipo.entrenador.apellidos : 'Sin entrenador'}">Entrenador</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/equipos}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

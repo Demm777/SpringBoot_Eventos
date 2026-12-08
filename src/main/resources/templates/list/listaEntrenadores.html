@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Entrenadores (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Documento</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Correo</th>
+                                <th>Celular</th>
+                                <th>Tipo de sangre</th>
+                                <th>EPS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="enc : ${listaEntrenadores}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${enc.documento}">123456789</td>
+                                <td th:text="${enc.nombres}">Nombres</td>
+                                <td th:text="${enc.apellidos}">Apellidos</td>
+                                <td th:text="${enc.celular}">Celular</td>
+                                <td th:text="${enc.correo}">Correo</td>
+                                <td th:text="${enc.rh}">Tipo de sangre</td>
+                                <td th:text="${enc.eps}">EPS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/entrenadores}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

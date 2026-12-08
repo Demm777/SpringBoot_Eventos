@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org" lang="en">
+<header th:fragment="menu">
+<div class="contenedor">
+    <div id="marca">
+        <a th:href="@{/}">
+            <h1>Gestion d'Eventos</h1> 
+        </a>              
+    </div>                
+    <nav>
+        <ul>
+            <li><a th:href="@{/municipios}">Municipios</a> </li>
+            <li><a th:href="@{/torneos}">Torneos</a> </li>
+            <li><a th:href="@{/entrenadores}">Entrenadores</a> </li>
+            <li><a th:href="@{/equipos}">Equipos</a> </li>
+            <li><a th:href="@{/reportes}">Reportes</a> </li>
+            <!-- Opción de Cerrar Sesión integrada en la barra de menú -->
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display: inline;">
+                        <button type="submit" style="background: transparent; border: none; color: white; cursor: pointer; font-size: inherit; font-family: inherit; font-weight: bold;">
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                </li>
+        </ul>
+    </nav>                
+</div>
+</header> 
+</html>

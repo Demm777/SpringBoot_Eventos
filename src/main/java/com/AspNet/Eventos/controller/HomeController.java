@@ -1,0 +1,19 @@
+package com.AspNet.Eventos.controller;
+
+import java.security.Principal;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HomeController {
+     @GetMapping ({"/", "/index"})
+    public String index(Model model, Principal principal){
+        if (principal != null) {
+            // principal.getName() obtiene el login/usuario con el que inició sesión
+            model.addAttribute("usuarioLogin", principal.getName());
+        }
+        return "index";
+    }
+}
